@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi Step Form</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Progress Bar -->
+      <div class="progress-bar">
+        <div class="progress-step active">1</div>
+        <div class="progress-step">2</div>
+        <div class="progress-step">3</div>
+      </div>
+
+      <form id="multiStepForm">
+        <!-- STEP 1 -->
+        <div class="step active">
+          <h2>Personal Information</h2>
+
+          <input type="text" id="fullname" placeholder="Full Name" />
+
+          <input type="email" id="email" placeholder="Email Address" />
+
+          <p class="error" id="error1"></p>
+
+          <div class="buttons">
+            <button type="button" onclick="nextStep(0)">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step">
+          <h2>Account Details</h2>
+
+          <input type="password" id="password" placeholder="Password" />
+
+          <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Confirm Password"
+          />
+
+          <p class="error" id="error2"></p>
+
+          <div class="buttons">
+            <button type="button" onclick="prevStep()">Previous</button>
+
+            <button type="button" onclick="nextStep(1)">Next</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step">
+          <h2>Address Information</h2>
+
+          <input type="text" id="city" placeholder="City" />
+
+          <input type="text" id="country" placeholder="Country" />
+
+          <p class="error" id="error3"></p>
+
+          <div class="buttons">
+            <button type="button" onclick="prevStep()">Previous</button>
+
+            <button type="submit">Submit</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="successMessage" class="success"></div>
+    </div>
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="script.js"></script>
+  </body>
+</html>
